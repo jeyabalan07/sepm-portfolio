@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SEPM Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #112240;
+      --navy-light: #1d3461;
+      --accent: #c8a96e;
+      --accent-light: #e2c99a;
+      --text: #e8eaf0;
+      --text-muted: #8892a4;
+      --white: #ffffff;
+      --card-bg: rgba(17, 34, 64, 0.85);
+      --border: rgba(200, 169, 110, 0.2);
+      --glow: rgba(200, 169, 110, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 5% 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 30%, rgba(200,169,110,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 20% 80%, rgba(29,52,97,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(17,34,64,0.8) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      background: rgba(200,169,110,0.06);
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+      animation: fadeUp 0.8s 0.15s ease forwards;
+      opacity: 0;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.3s ease forwards;
+      opacity: 0;
+    }
+
+    /* ── TEAM CARDS ── */
+    .team-cards {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.45s ease forwards;
+      opacity: 0;
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.6rem;
+      text-align: left;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .team-card .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .team-card .reg {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      animation: fadeUp 0.8s 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    /* ── SECTION SHARED ── */
+    section { position: relative; z-index: 1; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ── INTRO SECTION ── */
+    #intro {
+      padding: 6rem 5%;
+      display: flex;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .intro-text { flex: 1; }
+
+    .intro-quote {
+      flex: 0 0 340px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .intro-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .intro-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── UNITS SECTION ── */
+    #units {
+      padding: 6rem 5%;
+      background: linear-gradient(180deg, transparent 0%, rgba(17,34,64,0.4) 50%, transparent 100%);
+    }
+
+    .units-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+
+    .units-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .unit-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .unit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200,169,110,0.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(200,169,110,0.1);
+    }
+
+    .unit-card:hover::before { opacity: 1; }
+
+    .unit-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .unit-emoji {
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(200,169,110,0.3));
+    }
+
+    .unit-meta { flex: 1; }
+
+    .unit-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .unit-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .unit-learns {
+      list-style: none;
+      margin-bottom: 1.6rem;
+    }
+
+    .unit-learns li {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(200,169,110,0.07);
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .unit-learns li::before {
+      content: '›';
+      color: var(--accent);
+      font-size: 1rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .unit-takeaway {
+      background: rgba(200,169,110,0.07);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .unit-takeaway-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .unit-takeaway p {
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    /* ── OUTCOME SECTION ── */
+    #outcome {
+      padding: 6rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .outcome-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .outcome-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .outcome-qualities {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .quality-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .quality-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(200,169,110,0.5);
+    }
+
+    .quality-item span {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── SKILLS SECTION ── */
+    #skills {
+      padding: 6rem 5%;
+      background: linear-gradient(180deg, transparent, rgba(17,34,64,0.5) 50%, transparent);
+    }
+
+    .skills-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .skill-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .skill-pill:hover {
+      border-color: rgba(200,169,110,0.5);
+      transform: translateY(-2px);
+    }
+
+    .skill-icon {
+      font-size: 1.4rem;
+    }
+
+    .skill-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* ── TEAM SECTION ── */
+    #team {
+      padding: 6rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200,169,110,0.4);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.35);
+    }
+
+    .member-card:hover::after { transform: scaleX(1); }
+
+    .member-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-light), var(--accent));
+      margin: 0 auto 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      border: 2px solid var(--border);
+    }
+
+    .member-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .member-reg {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+
+    .member-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .member-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--accent);
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 5%;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      background: rgba(10,22,40,0.7);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-reg {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(200,169,110,0.5);
+      margin-top: 0.4rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #intro { flex-direction: column; gap: 3rem; }
+      .intro-quote { flex: none; width: 100%; }
+      .outcome-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .units-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">SEPM Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#intro">Overview</a></li>
+      <li><a href="#units">Units</a></li>
+      <li><a href="#outcome">Outcomes</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <span class="hero-badge">Academic Portfolio · Software Engineering & Project Management</span>
+    <h1>From Idea to<span>Deployment</span></h1>
+    <p class="hero-subtitle">A comprehensive exploration of the software development lifecycle — planning, designing, building, and shipping real-world software systems.</p>
+    <div class="team-cards">
+      <div class="team-card">
+        <div class="name">Jeyabalan T</div>
+        <div class="reg">RA2312703010019</div>
+      </div>
+      <div class="team-card">
+        <div class="name">Mohammed Yasir</div>
+        <div class="reg">RA2312703010032</div>
+      </div>
+      <div class="team-card">
+        <div class="name">U. Sathyaseelan</div>
+        <div class="reg">RA2312703010036</div>
+      </div>
+    </div>
+    <a href="#units" class="hero-cta">Explore Learnings ↓</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="intro-text reveal">
+      <p class="section-label">Course Introduction</p>
+      <h2 class="section-title">Thinking Like a Software Engineer</h2>
+      <p class="section-desc">This course helped us understand how real-world software is built — not just coding, but the complete process from idea to deployment. We learned how to approach SEPM projects professionally, from gathering requirements to delivering a final product.</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.7;">Through five comprehensive units, we explored the full spectrum of Software Engineering and Project Management — foundations, requirements, design, construction, and release management. Each unit built upon the last, creating a holistic understanding of the discipline.</p>
+    </div>
+    <div class="intro-quote reveal" style="transition-delay:0.15s">
+      <blockquote>"Successful software is built through planning and structure, not just coding skill alone."</blockquote>
+      <cite>— Core Philosophy, Unit 1</cite>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- UNITS -->
+  <section id="units">
+    <div class="units-header reveal">
+      <p class="section-label">Course Curriculum</p>
+      <h2 class="section-title">Five Units of Deep Learning</h2>
+      <p class="section-desc">Each unit addressed a critical phase of Software Engineering and Project Management, building a comprehensive understanding from theory to practice.</p>
+    </div>
+
+    <div class="units-grid">
+
+      <div class="unit-card reveal">
+        <div class="unit-header">
+          <div class="unit-emoji">📘</div>
+          <div class="unit-meta">
+            <div class="unit-number">Unit 01</div>
+            <div class="unit-title">Foundations of Software Engineering</div>
+          </div>
+        </div>
+        <ul class="unit-learns">
+          <li>Software is more than code — it includes data and documentation</li>
+          <li>Software engineering is a structured approach to building reliable systems</li>
+          <li>Different process models: Waterfall, Agile, Incremental</li>
+          <li>Software lifecycle: requirements → design → development → testing → maintenance</li>
+          <li>Quality depends on strong processes, not just tools</li>
+        </ul>
+        <div class="unit-takeaway">
+          <div class="unit-takeaway-label">Key Takeaway</div>
+          <p>Successful software is built through planning and structure, not just coding.</p>
+        </div>
+      </div>
+
+      <div class="unit-card reveal" style="transition-delay:0.1s">
+        <div class="unit-header">
+          <div class="unit-emoji">📗</div>
+          <div class="unit-meta">
+            <div class="unit-number">Unit 02</div>
+            <div class="unit-title">Requirements Engineering</div>
+          </div>
+        </div>
+        <ul class="unit-learns">
+          <li>How to identify and define functional and non-functional requirements</li>
+          <li>Difference between user requirements and system requirements</li>
+          <li>Importance of writing a clear Software Requirements Specification (SRS)</li>
+          <li>Steps: Feasibility → Elicitation → Specification → Validation</li>
+        </ul>
+        <div class="unit-takeaway">
+          <div class="unit-takeaway-label">Key Takeaway</div>
+          <p>Clear requirements are the foundation of any successful project. Poor requirements lead to failure.</p>
+        </div>
+      </div>
+
+      <div class="unit-card reveal" style="transition-delay:0.2s">
+        <div class="unit-header">
+          <div class="unit-emoji">📙</div>
+          <div class="unit-meta">
+            <div class="unit-number">Unit 03</div>
+            <div class="unit-title">Software Design</div>
+          </div>
+        </div>
+        <ul class="unit-learns">
+          <li>Design acts as the blueprint of software systems</li>
+          <li>Top-down and bottom-up design approaches</li>
+          <li>Importance of modularity, scalability, simplicity, and security</li>
+          <li>Design techniques: prototyping and object-oriented design</li>
+          <li>Concept of refactoring to improve design over time</li>
+        </ul>
+        <div class="unit-takeaway">
+          <div class="unit-takeaway-label">Key Takeaway</div>
+          <p>A good design makes development easier, faster, and more maintainable.</p>
+        </div>
+      </div>
+
+      <div class="unit-card reveal" style="transition-delay:0.1s">
+        <div class="unit-header">
+          <div class="unit-emoji">📕</div>
+          <div class="unit-meta">
+            <div class="unit-number">Unit 04</div>
+            <div class="unit-title">Software Construction</div>
+          </div>
+        </div>
+        <ul class="unit-learns">
+          <li>Coding is part of a larger process including testing and reviews</li>
+          <li>Coding standards: clarity, simplicity, maintainability, reliability</li>
+          <li>Code review techniques: desk checks, walkthroughs, formal reviews</li>
+          <li>Modern practices: OOP, Pair Programming, Test-Driven Development</li>
+        </ul>
+        <div class="unit-takeaway">
+          <div class="unit-takeaway-label">Key Takeaway</div>
+          <p>Writing code is not enough — writing clean, readable, and maintainable code is what matters.</p>
+        </div>
+      </div>
+
+      <div class="unit-card reveal" style="transition-delay:0.2s">
+        <div class="unit-header">
+          <div class="unit-emoji">📒</div>
+          <div class="unit-meta">
+            <div class="unit-number">Unit 05</div>
+            <div class="unit-title">Software Release & Risk Management</div>
+          </div>
+        </div>
+        <ul class="unit-learns">
+          <li>Software release involves planning, testing, and support — not just deployment</li>
+          <li>Different release types: Alpha, Beta, Final</li>
+          <li>Basics of product implementation and user training</li>
+          <li>Risk management: identification, analysis, and mitigation</li>
+          <li>Proactive vs reactive risk management approaches</li>
+        </ul>
+        <div class="unit-takeaway">
+          <div class="unit-takeaway-label">Key Takeaway</div>
+          <p>Managing risks and planning releases properly is crucial for real-world software success.</p>
+        </div>
+      </div>
+
+      <!-- Summary card -->
+      <div class="unit-card reveal" style="transition-delay:0.3s; background: linear-gradient(135deg, rgba(200,169,110,0.08), rgba(17,34,64,0.9)); border-color: rgba(200,169,110,0.35);">
+        <div class="unit-header">
+          <div class="unit-emoji">🚀</div>
+          <div class="unit-meta">
+            <div class="unit-number">Overall</div>
+            <div class="unit-title">Learning Outcome</div>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text);line-height:1.7;margin-bottom:1.4rem;">Through this course, we developed a complete understanding of the software development lifecycle. We learned how to approach software projects professionally — from gathering requirements to delivering a final product.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+          <div style="background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);border-radius:8px;padding:0.7rem;text-align:center;font-size:0.78rem;color:var(--accent);font-weight:600;">Well-Structured</div>
+          <div style="background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);border-radius:8px;padding:0.7rem;text-align:center;font-size:0.78rem;color:var(--accent);font-weight:600;">Scalable</div>
+          <div style="background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);border-radius:8px;padding:0.7rem;text-align:center;font-size:0.78rem;color:var(--accent);font-weight:600;">Maintainable</div>
+          <div style="background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);border-radius:8px;padding:0.7rem;text-align:center;font-size:0.78rem;color:var(--accent);font-weight:600;">Industry-Ready</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- OUTCOME -->
+  <section id="outcome">
+    <div class="reveal">
+      <p class="section-label">Learning Outcomes</p>
+      <h2 class="section-title">What We Can Now Build</h2>
+      <p class="section-desc">Armed with a complete understanding of SDLC, we are equipped to approach software projects professionally and deliver industry-standard solutions.</p>
+    </div>
+    <div class="outcome-grid">
+      <div class="outcome-card reveal">
+        <h3>🎯 Project Qualities We Ensure</h3>
+        <div class="outcome-qualities">
+          <div class="quality-item"><div class="quality-dot"></div><span>Well-structured architecture and codebase</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Horizontally and vertically scalable systems</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Clean, maintainable, and readable code</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Industry-ready software delivery standards</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Proper documentation and specifications</span></div>
+        </div>
+      </div>
+      <div class="outcome-card reveal" style="transition-delay:0.15s">
+        <h3>📐 Professional Competencies</h3>
+        <div class="outcome-qualities">
+          <div class="quality-item"><div class="quality-dot"></div><span>Requirements gathering and specification writing</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>System architecture and design planning</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Code review and quality assurance practices</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Risk identification and mitigation strategies</span></div>
+          <div class="quality-item"><div class="quality-dot"></div><span>Release planning and lifecycle management</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="skills-inner">
+      <div class="reveal">
+        <p class="section-label">Skills Gained</p>
+        <h2 class="section-title">Technical Competencies</h2>
+        <p class="section-desc">A comprehensive toolkit of SEPM skills acquired through structured study and applied learning across all five units.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-pill reveal"><span class="skill-icon">🔄</span><span class="skill-name">Software Development Lifecycle (SDLC)</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.06s"><span class="skill-icon">📋</span><span class="skill-name">Requirements Analysis</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.12s"><span class="skill-icon">🏗️</span><span class="skill-name">System Design Thinking</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.18s"><span class="skill-icon">✨</span><span class="skill-name">Clean Coding Practices</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.24s"><span class="skill-icon">⚠️</span><span class="skill-name">Risk Management</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.3s"><span class="skill-icon">🧪</span><span class="skill-name">Test-Driven Development</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.36s"><span class="skill-icon">🔍</span><span class="skill-name">Code Review Techniques</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.42s"><span class="skill-icon">🚀</span><span class="skill-name">Release Planning</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.48s"><span class="skill-icon">🧩</span><span class="skill-name">Object-Oriented Design</span></div>
+        <div class="skill-pill reveal" style="transition-delay:0.54s"><span class="skill-icon">📊</span><span class="skill-name">Process Modeling (Agile/Waterfall)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="reveal">
+      <p class="section-label">The Team</p>
+      <h2 class="section-title">Meet the Authors</h2>
+      <p class="section-desc">Three students who collaboratively explored the entire SEPM curriculum, bringing diverse perspectives to each unit.</p>
+    </div>
+    <div class="team-grid">
+      <div class="member-card reveal">
+        <div class="member-avatar">JT</div>
+        <div class="member-name">Jeyabalan T</div>
+        <div class="member-reg">RA2312703010019</div>
+        <span class="member-tag">Member</span>
+      </div>
+      <div class="member-card reveal" style="transition-delay:0.12s">
+        <div class="member-avatar">MY</div>
+        <div class="member-name">Mohammed Yasir</div>
+        <div class="member-reg">RA2312703010032</div>
+        <span class="member-tag">Member</span>
+      </div>
+      <div class="member-card reveal" style="transition-delay:0.24s">
+        <div class="member-avatar">US</div>
+        <div class="member-name">U. Sathyaseelan</div>
+        <div class="member-reg">RA2312703010036</div>
+        <span class="member-tag">Member</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">SEPM Portfolio</div>
+    <p>Software Engineering and Project Management · Academic Portfolio</p>
+    <p class="footer-reg">Jeyabalan T (RA2312703010019) · Mohammed Yasir (RA2312703010032) · U. Sathyaseelan (RA2312703010036)</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Navbar scroll style
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 30
+        ? '0 4px 30px rgba(0,0,0,0.4)'
+        : 'none';
+    });
+
+    // Subtle parallax on hero bg
+    const heroBg = document.querySelector('.hero-bg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (heroBg) heroBg.style.transform = `translateY(${y * 0.25}px)`;
+    });
+  </script>
+</body>
+</html>
